@@ -1,0 +1,100 @@
+{
+  "version": 8,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "$schema": "https://raw.githubusercontent.com/Kitware/CMake/master/Help/manual/presets/schema.json",
+  "configurePresets": [
+    {
+      "name": "base",
+      "displayName": "base (hidden)",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/external/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_CXX_EXTENSIONS": "OFF",
+        "PROJECT_ENABLE_WARNINGS": "ON",
+        "PROJECT_WARNINGS_AS_ERRORS": "OFF",
+        "PROJECT_ENABLE_CLANG_TIDY": "OFF",
+        "PROJECT_ENABLE_HARDENING": "ON",
+        "PROJECT_ENABLE_IPO": "OFF",
+        "PROJECT_ENABLE_ASAN": "OFF",
+        "PROJECT_ENABLE_UBSAN": "OFF",
+        "PROJECT_ENABLE_TSAN": "OFF",
+        "PROJECT_ENABLE_STDLIB_HARDENING": "ON",
+        "PROJECT_ENABLE_TRIVIAL_AUTO_VAR_INIT": "OFF",
+        "PROJECT_ENABLE_FRAME_POINTERS": "ON"
+      }
+    },
+    {
+      "name": "dev",
+      "displayName": "dev (Debug + strict + clang-tidy)",
+      "description": "Debug build with strict warnings and clang-tidy (auto-detected).",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PROJECT_ENABLE_CLANG_TIDY": "ON",
+        "PROJECT_WARNINGS_AS_ERRORS": "ON",
+        "PROJECT_ENABLE_IPO": "OFF"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "release (Release + hardening + IPO/LTO)",
+      "description": "Release build with hardening and IPO/LTO when supported.",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PROJECT_ENABLE_CLANG_TIDY": "OFF",
+        "PROJECT_WARNINGS_AS_ERRORS": "OFF",
+        "PROJECT_ENABLE_IPO": "ON"
+      }
+    },
+    {
+      "name": "asan",
+      "displayName": "asan (RelWithDebInfo + ASan+UBSan)",
+      "description": "RelWithDebInfo with AddressSanitizer and UndefinedBehaviorSanitizer (best-effort).",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "PROJECT_ENABLE_ASAN": "ON",
+        "PROJECT_ENABLE_UBSAN": "ON",
+        "PROJECT_ENABLE_TSAN": "OFF"
+      }
+    },
+    {
+      "name": "tsan",
+      "displayName": "tsan (RelWithDebInfo + TSan)",
+      "description": "RelWithDebInfo with ThreadSanitizer (best-effort; disabled on Windows).",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "PROJECT_ENABLE_ASAN": "OFF",
+        "PROJECT_ENABLE_UBSAN": "OFF",
+        "PROJECT_ENABLE_TSAN": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "dev",
+      "configurePreset": "dev"
+    },
+    {
+      "name": "release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan"
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan"
+    }
+  ]
+}

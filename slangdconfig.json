@@ -1,0 +1,9 @@
+{
+    "slang.predefinedMacros": [
+        "PNANOVDB_HLSL=1",
+        "PNANOVDB_HDDA=1"
+    ],
+    "slang.additionalSearchPaths": [
+        "./external/openvdb/nanovdb"
+    ]
+}

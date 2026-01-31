@@ -1,0 +1,23 @@
+{
+  "name": "nvvv",
+  "version-string": "0.1.0",
+  "dependencies": [
+    {
+      "name": "sdl3",
+      "features": [
+        {
+          "name": "wayland",
+          "platform": "linux"
+        },
+        {
+          "name": "x11",
+          "platform": "linux"
+        },
+        "vulkan"
+      ]
+    },
+    "shader-slang",
+    "volk",
+    "glm"
+  ]
+}

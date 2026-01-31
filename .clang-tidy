@@ -1,0 +1,40 @@
+---
+
+Checks: >-
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  cert-*,
+  cppcoreguidelines-*,
+  misc-*,
+  modernize-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -readability-magic-numbers,
+  -readability-identifier-length,
+  -modernize-use-trailing-return-type,
+  -modernize-use-nodiscard,
+  -cppcoreguidelines-avoid-const-or-ref-data-members,
+  -cppcoreguidelines-owning-memory,
+  -cppcoreguidelines-pro-bounds-pointer-arithmetic,
+  -hicpp-signed-bitwise,
+  -misc-include-cleaner,
+  -misc-non-private-member-variables-in-classes,
+  -cppcoreguidelines-non-private-member-variables-in-classes,
+  -cppcoreguidelines-pro-type-union-access,
+  -bugprone-easily-swappable-parameters,
+  -readability-function-cognitive-complexity,
+  -cppcoreguidelines-prefer-member-initializer,
+  -readability-simplify-boolean-expr
+
+WarningsAsErrors: ''
+InheritParentConfig: false
+
+HeaderFilterRegex: '.*[/\\]src[/\\].*'
+
+SystemHeaders: false
+
+FormatStyle: file
+...

@@ -1,0 +1,13 @@
+@inbook{10.1145/3757374.3771422,
+author = {Derin, Mehmet Oguz and Harada, Takahiro},
+title = {Fast First-Hit Determination for Large and Composite Sparse Volumetric Data Structures with Mesh Shaders},
+year = {2025},
+isbn = {9798400721342},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3757374.3771422},
+abstract = {Sparse NanoVDB volumes are increasingly used for interactive effects and scientific visualization. However, fast primary-visibility (first-hit) computation typically requires either compute-centric pipelines with multi-draw indirect and transient geometry buffers, or pure ray marching/HDDA with significant empty-space work. We introduce a rasterization-centric pipeline that maps the NanoVDB hierarchy directly onto modern task and mesh shaders, eliminating intermediary buffers while tightly coupling visibility culling with shading. A task shader expands only potentially visible Level 2 Upper Internal nodes into candidate Level 1 Lower Internal nodes for the current view; a mesh shader materializes just the faces likely to contribute to the frontmost G-buffer hit, passing each tile’s world-space bounds to the fragment stage to shorten per-pixel traversal. To further reduce empty-space stepping, we build an acceleration structure over Level 1 and use it to jump HDDA between nodes; the same structure is queried with Vulkan ray queries for shadows and selective skipping. Our implementation requires no modifications to NanoVDB data (only runtime auxiliaries such as the tile AS and per-frame bounds) and runs on commodity GPUs. Across a diverse set of scenes, including open Vox and VDB datasets, our approach achieves 1.5\texttimes{} end-to-end speedups on average over vertex-shader baselines while preserving first-hit G-buffer fidelity. We argue that task–mesh pipelines provide a practical, intermediary-buffer-free pathway to interactive first-hit NanoVDB rendering suitable for integration into existing Vulkan engines.},
+booktitle = {Proceedings of the SIGGRAPH Asia 2025 Posters},
+articleno = {70},
+numpages = {2}
+}

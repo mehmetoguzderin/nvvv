@@ -1,0 +1,9 @@
+[submodule "external/vcpkg"]
+	path = external/vcpkg
+	url = https://github.com/microsoft/vcpkg.git
+[submodule "external/imgui"]
+	path = external/imgui
+	url = https://github.com/ocornut/imgui.git
+[submodule "external/openvdb"]
+	path = external/openvdb
+	url = https://github.com/AcademySoftwareFoundation/openvdb
